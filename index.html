@@ -231,6 +231,7 @@ const repo=prompt('GitHub repository (owner/name)',m?`${m[1]}/${seg[0]&&!/\.html
 const file=repo&&prompt('File to update in that repository',/\.html$/.test(last)?last:'index.html');
 const token=file&&prompt('Paste a fine-grained GitHub token with Contents read and write access to that repository. It stays in this browser.');
 if(!token)return null;const c={repo:repo.trim(),file:file.trim(),token:token.trim()};try{localStorage.lxhub_gh=JSON.stringify(c)}catch{}return c}
+async function ghCheck(c){try{const r=await fetch(`https://api.github.com/repos/${c.repo}`,{headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'}});if(!r.ok)return false;return (await r.json()).permissions?.push===true}catch{return null}}
 async function ghPublish(html){let c=null;try{c=JSON.parse(localStorage.lxhub_gh||'null')}catch{}c=c||ghSetup();if(!c)throw{code:'cancelled'};
 const u=`https://api.github.com/repos/${c.repo}/contents/${c.file}`,H={Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'},bad=r=>{if([401,403,404].includes(r.status)){try{localStorage.removeItem('lxhub_gh')}catch{}return{code:'github_auth'}}return{code:'github_'+r.status}};
 const g=await fetch(u,{headers:H});if(!g.ok)throw bad(g);
@@ -260,13 +261,14 @@ if(ty==='modpack'&&g('a-mn'))raw.modCount=+g('a-mn');if(IMG)raw.image=IMG;
 raw.log=[{v:g('a-v'),d:new Date().toISOString().slice(0,10),c:log.length?log:['New version uploaded']},...(raw.log||[])];
 st('Publishing…');A('a-save').disabled=true;
 try{await save();if(!window.claude){A('a-save').disabled=false;st('Saved to GitHub. The live site updates in about a minute, then refresh the page.')}}catch(x){A('a-save').disabled=false;st(x.code==='not_writer'||x.code==='not_granted'?'Only the owner can publish changes.':x.code==='cancelled'?'Cancelled.':x.code==='github_auth'?'GitHub rejected the token, repository or file name. Press Save again to re-enter them.':x.code==='conflict'?'The page was updated elsewhere. It will reload, then try again.':`Could not publish (${x.code||'error'}). Try again.`)}};
-async function initAdmin(){try{const C=window.claude;if(C){const u=await C.use('user');if(!u||!(await u.isOwner())||!(await C.use('artifact')))return}else if(!localStorage.lxhub_gh&&location.hash!=='#admin'){const o=A('ownerLink');o.hidden=false;o.onclick=()=>{if(ghSetup()){o.hidden=true;initAdmin()}};return}
+async function initAdmin(){try{const C=window.claude;if(C){const u=await C.use('user');if(!u||!(await u.isOwner())||!(await C.use('artifact')))return}else{let c=null;try{c=JSON.parse(localStorage.lxhub_gh||'null')}catch{}const ok=c&&await ghCheck(c);if(c&&ok===false){try{localStorage.removeItem('lxhub_gh')}catch{}}
+if(!c||ok===false){const o=A('ownerLink');o.hidden=false;o.onclick=async()=>{const n=ghSetup();if(!n)return;o.textContent='Checking…';if((await ghCheck(n))===true){o.hidden=true;initAdmin()}else{try{localStorage.removeItem('lxhub_gh')}catch{}o.textContent='Owner';alert('GitHub did not accept that token for this repository. Check the token, repository and permissions, then try again.')}};return}}
 A('admBtns').hidden=false;
 document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{UT=b.dataset.up;const sh=UT==='shader';A('at').textContent=sh?'Upload a shader':'Upload a modpack';A('a-ty').disabled=true;A('a-mnl').hidden=sh;A('a-ld').placeholder=sh?'Iris, OptiFine':'NeoForge, Fabric';A('a-it').innerHTML=`<option value="">New ${UT}</option>`+L(ITEMS.filter(i=>i.type===UT),i=>`<option value="${i.id}">${e(i.title)} (v${e(i.version)})</option>`);A('a-mcl').innerHTML=L(vers,v=>`<option value="${e(v)}">`);fillAdm();A('adm').showModal()});
 A('a-it').onchange=fillAdm}catch{}}
 document.querySelectorAll('[data-aclose]').forEach(b=>b.onclick=()=>A('adm').close());
 A('adm').addEventListener('click',ev=>{if(ev.target===A('adm'))A('adm').close()});
-hero();render();guide();initAdmin();addEventListener('hashchange',()=>{if(location.hash==='#admin')initAdmin()});
+hero();render();guide();initAdmin();
 </script>
 </body>
 </html>
