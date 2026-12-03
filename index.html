@@ -233,15 +233,15 @@ const token=file&&prompt('Paste a fine-grained GitHub token with Contents read a
 if(!token)return null;const c={repo:repo.trim(),file:file.trim(),token:token.trim()};try{localStorage.lxhub_gh=JSON.stringify(c)}catch{}return c}
 async function ghCheck(c){try{const r=await fetch(`https://api.github.com/repos/${c.repo}`,{headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'}});if(!r.ok)return false;return (await r.json()).permissions?.push===true}catch{return null}}
 async function ghPublish(html){let c=null;try{c=JSON.parse(localStorage.lxhub_gh||'null')}catch{}c=c||ghSetup();if(!c)throw{code:'cancelled'};
-const u=`https://api.github.com/repos/${c.repo}/contents/${c.file}`,H={Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'},bad=r=>{if([401,403,404].includes(r.status)){try{localStorage.removeItem('lxhub_gh')}catch{}return{code:'github_auth'}}return{code:'github_'+r.status}};
-const g=await fetch(u,{headers:H});if(!g.ok)throw bad(g);
+const u=`https://api.github.com/repos/${c.repo}/contents/${c.file}`,H={Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'},bad=r=>{if([401,403,404].includes(r.status)){try{localStorage.removeItem('lxhub_gh')}catch{}}return{code:'github_'+r.status}};
+const g=await fetch(u,{headers:H});if(!g.ok){const e0=bad(g);if(g.status===404){e0.file=c.file;try{const l=await fetch(`https://api.github.com/repos/${c.repo}/contents`,{headers:H});if(l.ok)e0.files=(await l.json()).map(f=>f.name).filter(n=>/\.html?$/i.test(n))}catch{}}throw e0}
 const sha=(await g.json()).sha,bytes=new TextEncoder().encode(html);let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
 const r=await fetch(u,{method:'PUT',headers:H,body:JSON.stringify({message:'Update catalog from LX HUB',content:btoa(bin),sha})});if(!r.ok)throw bad(r)}
 async function save(){const art=await window.claude?.use('artifact');const src=A('app').textContent.replace(/const CATALOG=\[[\s\S]*?\n\];\n/,()=>'const CATALOG='+JSON.stringify(CATALOG,null,1).replace(/</g,'\\u003c')+';\n');
 const html='<!doctype html>\n<html lang="en"><head>'+HEAD()+'</head><body>'+BODY0+'<script id="app">'+src+'<\/script></body></html>';
 if(art)await art.publish(html);else await ghPublish(html)}
 function fillAdm(){const it=ITEMS.find(i=>i.id===A('a-it').value)||{loaders:[]},v=(k,x)=>A(k).value=x??'';
-v('a-ty',it.type||UT);v('a-ti',it.title);v('a-mc',it.mc);v('a-ld',it.loaders.join(', '));v('a-mn',it.modCount);v('a-d',it.desc);
+v('a-ty',it.type||UT);v('a-ti',it.title);v('a-mc',it.mc);v('a-ld',it.id?it.loaders.join(', '):UT==='shader'?'Iris, OptiFine':'');v('a-mn',it.modCount);v('a-d',it.desc);
 ['a-v','a-u','a-sz','a-lg','a-img'].forEach(k=>v(k,''));IMG='';A('a-pv').hidden=true;
 A('a-st').textContent=it.id?`Currently v${it.version}. Enter the new version and the new MediaFire link.`:''}
 A('a-img').onchange=async ev=>{const f=ev.target.files[0];IMG='';A('a-pv').hidden=true;if(!f)return;
@@ -251,7 +251,8 @@ IMG=c.toDataURL('image/webp',.85);A('a-pv').src=IMG;A('a-pv').hidden=false;A('a-
 catch{A('a-st').textContent='Could not read that image. Try another PNG or JPG.'}};
 A('a-save').onclick=async()=>{const g=k=>A(k).value.trim(),st=m=>A('a-st').textContent=m,sel=g('a-it'),ty=g('a-ty');
 const ld=g('a-ld').split(',').map(s=>s.trim()).filter(Boolean),log=g('a-lg').split('\n').map(s=>s.trim()).filter(Boolean);
-if(!g('a-ti')||!g('a-mc')||!ld.length||!g('a-v'))return st('Fill in the title, Minecraft version, loaders and version.');
+const miss=[['a-ti','the title'],['a-mc','the Minecraft version'],['a-ld','the loaders'],['a-v','the new version'],['a-u','the MediaFire link']].filter(([k])=>k==='a-ld'?!ld.length:!g(k));
+if(miss.length){A(miss[0][0]).focus();return st('Still missing: '+miss.map(x=>x[1]).join(', ')+'.')}
 if(!/^https:\/\//.test(g('a-u')))return st('Paste the MediaFire link. It must start with https://');
 const id=sel||g('a-ti').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');let raw=CATALOG.find(i=>i.id===sel);
 if(!raw){if(!id||CATALOG.some(i=>i.id===id))return st('Choose a different title. That one is empty or already used.');
@@ -260,7 +261,7 @@ Object.assign(raw,{type:ty,title:g('a-ti'),desc:g('a-d')||raw.desc||'New release
 if(ty==='modpack'&&g('a-mn'))raw.modCount=+g('a-mn');if(IMG)raw.image=IMG;
 raw.log=[{v:g('a-v'),d:new Date().toISOString().slice(0,10),c:log.length?log:['New version uploaded']},...(raw.log||[])];
 st('Publishing…');A('a-save').disabled=true;
-try{await save();if(!window.claude){A('a-save').disabled=false;st('Saved to GitHub. The live site updates in about a minute, then refresh the page.')}}catch(x){A('a-save').disabled=false;st(x.code==='not_writer'||x.code==='not_granted'?'Only the owner can publish changes.':x.code==='cancelled'?'Cancelled.':x.code==='github_auth'?'GitHub rejected the token, repository or file name. Press Save again to re-enter them.':x.code==='conflict'?'The page was updated elsewhere. It will reload, then try again.':`Could not publish (${x.code||'error'}). Try again.`)}};
+try{await save();if(!window.claude){A('a-save').disabled=false;st('Saved to GitHub. The live site updates in about a minute, then refresh the page.')}}catch(x){A('a-save').disabled=false;st(x.code==='not_writer'||x.code==='not_granted'?'Only the owner can publish changes.':x.code==='cancelled'?'Cancelled.':x.code==='github_401'?'GitHub says the token is invalid or has expired. Press Save to enter a new one.':x.code==='github_403'?'The token cannot write to this repository. On the token, set Contents to Read and write, then press Save to enter it again.':x.code==='github_404'?(x.files?.length?`GitHub cannot find “${x.file}” in that repository. HTML files found there: ${x.files.join(', ')}. Press Save and enter one of those names.`:'GitHub cannot find that repository or file, or the token has no access to it. Press Save to re-enter the details.'):x.code==='conflict'?'The page was updated elsewhere. It will reload, then try again.':`Could not publish (${x.code||'error'}). Try again.`)}};
 async function initAdmin(){try{const C=window.claude;if(C){const u=await C.use('user');if(!u||!(await u.isOwner())||!(await C.use('artifact')))return}else{let c=null;try{c=JSON.parse(localStorage.lxhub_gh||'null')}catch{}const ok=c&&await ghCheck(c);if(c&&ok===false){try{localStorage.removeItem('lxhub_gh')}catch{}}
 if(!c||ok===false){const o=A('ownerLink');o.hidden=false;o.onclick=async()=>{const n=ghSetup();if(!n)return;o.textContent='Checking…';if((await ghCheck(n))===true){o.hidden=true;initAdmin()}else{try{localStorage.removeItem('lxhub_gh')}catch{}o.textContent='Owner';alert('GitHub did not accept that token for this repository. Check the token, repository and permissions, then try again.')}};return}}
 A('admBtns').hidden=false;
