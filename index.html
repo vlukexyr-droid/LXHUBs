@@ -119,7 +119,7 @@ textarea{width:100%;background:var(--s1);border:1px solid var(--bd);border-radiu
 </section>
 <section class="guide" id="guide"><h2>Installation guide</h2><p class="mu" style="margin:0">Pick the file type you downloaded. Always match the Minecraft version and modloader shown on the card.</p><div class="cols" id="cols"></div></section>
 </main>
-<footer>This is a fan project. It is not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</footer>
+<footer>This is a fan project. It is not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB. <button id="ownerLink" hidden style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer">Owner</button></footer>
 <dialog id="dlg" aria-labelledby="mt"></dialog>
 <dialog id="adm" aria-labelledby="at">
 <div class="mh"><div><h2 id="at">Upload an update</h2><p class="mu" style="margin:0;font-size:13px">Only you can see this. Upload the file to MediaFire first, then paste its link here.</p></div><button class="x" data-aclose aria-label="Close">✕</button></div>
@@ -171,7 +171,7 @@ for(let y=0;y<9;y++)for(let x=0;x<16;x++){const t=x/16*.6+y/9*.4+(r()-.5)*.35;o+
 return`<svg viewBox="0 0 16 9" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">${o}</svg><span class="gl" aria-hidden="true">${it.g||'⛏️'}</span>`}
 const badges=it=>badge(it.mc,'mono')+badge(it.loaders.join(' / '),'ld');
 
-function hero(){const it=ITEMS.find(i=>i.featured)||ITEMS.find(i=>i.type==='modpack');if(!it){$('#hero').innerHTML=`<div class="hc"><h1>${e(HUB.name)}</h1><p class="pitch">Modpacks and shaders are on their way. Check back soon.</p></div>`;return}
+function hero(){const it=ITEMS.find(i=>i.featured)||ITEMS.find(i=>i.type==='modpack');if(!it){$('#hero').style.minHeight='0';$('#hero').innerHTML=`<div class="hc"><h1>${e(HUB.name)}</h1><p class="pitch">Modpacks and shaders are on their way. Check back soon.</p></div>`;return}
 $('#hero').innerHTML=`<div class="art">${art(it)}</div><div class="hc"><div class="row">${badge('Featured','modpack')}${badges(it)}</div><h1>${e(it.title)}</h1><p class="pitch">${e(it.desc)}</p>
 <dl class="stats mono"><div><dt>Minecraft</dt><dd>${e(it.mc)}</dd></div><div><dt>Loader</dt><dd>${e(it.loaders.join(' / '))}</dd></div>${it.modCount?`<div><dt>Mods</dt><dd>${it.modCount}</dd></div>`:''}<div><dt>Version</dt><dd>v${e(it.version)}</dd></div>${it.size?`<div><dt>Size</dt><dd>${e(it.size)}</dd></div>`:''}</dl>
 <div class="row"><a class="btn big" href="${e(it.url)}" target="_blank" rel="noopener">MediaFire link</a><button class="btn ghost big" data-open="${it.id}" data-tab="log">View changelog and modlist</button></div></div>`}
@@ -260,13 +260,13 @@ if(ty==='modpack'&&g('a-mn'))raw.modCount=+g('a-mn');if(IMG)raw.image=IMG;
 raw.log=[{v:g('a-v'),d:new Date().toISOString().slice(0,10),c:log.length?log:['New version uploaded']},...(raw.log||[])];
 st('Publishing…');A('a-save').disabled=true;
 try{await save();if(!window.claude){A('a-save').disabled=false;st('Saved to GitHub. The live site updates in about a minute, then refresh the page.')}}catch(x){A('a-save').disabled=false;st(x.code==='not_writer'||x.code==='not_granted'?'Only the owner can publish changes.':x.code==='cancelled'?'Cancelled.':x.code==='github_auth'?'GitHub rejected the token, repository or file name. Press Save again to re-enter them.':x.code==='conflict'?'The page was updated elsewhere. It will reload, then try again.':`Could not publish (${x.code||'error'}). Try again.`)}};
-async function initAdmin(){try{const C=window.claude;if(C){const u=await C.use('user');if(!u||!(await u.isOwner())||!(await C.use('artifact')))return}else if(!localStorage.lxhub_gh&&location.hash!=='#admin')return;
+async function initAdmin(){try{const C=window.claude;if(C){const u=await C.use('user');if(!u||!(await u.isOwner())||!(await C.use('artifact')))return}else if(!localStorage.lxhub_gh&&location.hash!=='#admin'){const o=A('ownerLink');o.hidden=false;o.onclick=()=>{if(ghSetup()){o.hidden=true;initAdmin()}};return}
 A('admBtns').hidden=false;
 document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{UT=b.dataset.up;const sh=UT==='shader';A('at').textContent=sh?'Upload a shader':'Upload a modpack';A('a-ty').disabled=true;A('a-mnl').hidden=sh;A('a-ld').placeholder=sh?'Iris, OptiFine':'NeoForge, Fabric';A('a-it').innerHTML=`<option value="">New ${UT}</option>`+L(ITEMS.filter(i=>i.type===UT),i=>`<option value="${i.id}">${e(i.title)} (v${e(i.version)})</option>`);A('a-mcl').innerHTML=L(vers,v=>`<option value="${e(v)}">`);fillAdm();A('adm').showModal()});
 A('a-it').onchange=fillAdm}catch{}}
 document.querySelectorAll('[data-aclose]').forEach(b=>b.onclick=()=>A('adm').close());
 A('adm').addEventListener('click',ev=>{if(ev.target===A('adm'))A('adm').close()});
-hero();render();guide();initAdmin();
+hero();render();guide();initAdmin();addEventListener('hashchange',()=>{if(location.hash==='#admin')initAdmin()});
 </script>
 </body>
 </html>
