@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LX HUB: Minecraft Modpacks and Shaders</title>
+<link id="ico" rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAbN0lEQVR42t2be7CcZ33fP8/lffd6ds/9HN19t5Fsy7aMhTGxJWxIJoQScI9axkkDTElTQurMpDOMp9ORNZ3STgppWpiEgbQEG0IrtU5CSPCNYLBjW9iWbGNJSEiWLOn4XHSuu2f33ffyPE//ePdd7zk6kiFcPNN3ZrVHu8++7/O7fX/XR/AWX845AUhAdH1shBDuF/F88RYQnBErACuEsBdYpwB3oe9/Vpf+BUg3k7ATQpiVBDnnqsBmY8w2IcT1URTtD8PwL4UQcwBCCKy1+uelFeIXLV3n3KYkSW7UWm8HbgG2ACPda4wxk8aYvzLGPFAsFp9ZoRW07+3eUgaskC5CiGTlmnPnzvVUq9WrgG1CiHc6524SQlyhtS6svB1gkiTBWis8z1NtyRPH8ffjOP6LKIoeGhgYONP1fH0xE/qZM2AFWDkhhFm5ptlsbvQ8b4uU8h3AduA6KeXa7jVtIo0QwkkphRBCSilF13NIksQ554xzTuVyOQEQhmHNOfd3YRh+5eDBg4/v3LkzWaF1/yitED+OdFezP+dcAbjSGLNNKfVO4CbgGqC4yi0TYwzWWumcE+37I4RASolSCiHO34q1liRJrBDCep6nuz5/JY7j/1Wr1fYNDw8f+2m0QqwgWl1IuktLS2tKpdJmIJPuVmBj95ooimg2mzYMQ5skiSiVSrJUKgnP87oZh7UWIUTn9eMqIWC7BWOMCa21j4Zh+NVms/l3IyMjSyu09U21YtWnHzt2LLdx48bLtdY3K6W2A9uAzUDPKlIyUkoXhqGcn58X9XpdxHGMUgrP86hUKvT19aGUupBpXZQJGcOccziX0iKltEop2+3FkiR5zVr7f+I4/mq5XH5xJXCuJlSAjjoeOnSob926df+yUqm80zl3vTFmk+/7ciW9XVLoNpFuBCcMQzzPo1vyK9dkRGWmIIRY1RScc+et7/qNazODtvZirbXOue/GcfzAydnZv9m8fv3sCmYs0wqxd+9etWvXLvP000/fcumll+73fZ98Po/WGiGEceklAKmUEhey15/Qg3QI65ZsxggpJVLKVZnRzYTs91JKpNYWi3UCrTo/s1NgvgHJ16Dw5GrY0FEh3/eTmZmZJI5jAJnP50W1WlWVSoVisZgFJFhrL7q5bEMXY1I3oZmKW2s73612WWsxxtBqtajVahhrGRwaopjPZ0skMg242lpKPZYj44H8+NPHg4//3x/MvvK3h6a//qubi18WlCZd+izXbUMin89rrbVzzokoipiammJmZgZrLSMjIwwPDy+z5Uwaq6l0JkUp5UU1AUAp1Vm3GgOcg1qtzmunT7OwsIC1Bi1gZuIMQ/19DA0PIwtVztYNhyeb4sDZhvrBVMirC85NNYwxxikvl7v29s3r/yPR0jZy4m5SczD6QpsSQqC1xjnH9PQ04+PjlMtlRkdHWbNmDZVKpbPZjIBMJbP7xHHcse3VtKL7/91/W+cAQfsNJaC3t0pv8TImXh/n7MQ085Hk+Dk4cXye4/U6U3GR15cstVaCdQ5fe+QLeVHJSS2BZhTFtRBZdnjgxBdfQLJ374VzgUzlhRAdMAuCgOPHj3Pq1Cl6e3vZtGkTg4ODGV50pJgkCXEc4/s+SqnzkN45RxAENJtNms0mtXqdXC7P8MgIlZ4yMlvbfptfWOSFo6c5Oms4Vvc4WevjzELEQqSInUDgUCR4StBb0KkVCAlSYF1qE04IaZ1TxuFAuN+5mfiCyVBml57nLbNtpVSHoJmZGZIkYW5ujp6eHqrVKkmSEIYhrVaLKIrI5XJUq1Uqlcp5bnBpaYmzZ8+yuLiIEo68p1ianSBf6qHQt4YFWeWV6YSDExGHppqcni/RMAonJNKEqCjGl468cCmBbY0x1oFwKROFSO3HOWxi6M0LFMrwa98o3vS+G66dn50c0BcCnOPHj1MqlRgYGFgWvHTQU2s8z8MYw8zMDLOzsx2zyfx/twas1K7h4WGGh4epLy3x8rHXePbkDK/OtjgeKF7XLRbjiCBJlSAnEnytKHsOISxWOEzcTiDcG+aT0uuwxmJNghIaIQXC0/T0lOQffXeGH40v3nHJrZccCYzYKBxHLmgCcRwzOTnJ7Owsl19+Ofl8niAISJIEIURHK7qxots1xXFMpVKhVCqtGtKJNlR/8n8fY//JeZZaCXGc4Pf2UhwukNMRBS8lzBmBdQ7r2kTSlm4nTrBgHUIKlFaUeor4PWVMoQddyKFyPtKT4s+eP44Lo/5yPt9v48gJJxYuigGZ7XueR6lUolQqdVQ8CIJlgLdSg2ZnZ5mdnSWfz9PX10dfXx+5XK4rcWowPTPPy6/NUm/GlHIapEBoh8Km6uwyOgVCOJyDxDhsbHBxglQKL+dRKOcp9BQpVYrkSwXyBZ8QmG60MzcHzkBvQREZ66xJjFRaO5zSq3mAld4gMwEpJaVSiWKxSBRFne+613WbiHOOKIqYmJhgamqKwcFB1q1bhwDm5+aYmJgk70m0km2wEihEB/ycA2NS+xXC4XmSaikN1JTfT6laIlfM4fkK0Y4ArE3fk9jhEkC+AajGOqxLA8jzAqF2ALRM+mEYnufHs4DF9/1ljEqSpJPZrYzuPM8jSRKazeYbz5ASqXRXVA02Mdg4wcYWhcP3FeWSplou0lf1KZd9ykWP0MFM0JauBZtACoVZkNXGhTd4yRuxb2Y+4vySWAYmUkquvPJKarVaB9wuFC9k6+v1Os1mk1KpRD6fx/O8jivtMENKEpsitBJQ0GDimDiK8Qs+hWoPldEBhjdUqZQVxaJHzpf43nLpxnEqYdUmMiV0lXTatUNC0lgCZ3FJDFhskuCC+oXjAKUUAwMD9Pf3LwtVL4YZSZJQq9VYWlrC932KxSK5XK5tHpBTAt1WyVroeHk6ofeSTVR6KlT7KnilEuW8oMcHY1OCrYUoasurHRSJNsGO1MlnAnLtfzKQLXpQ8lJGF314OWkSNJdQSoKXMkRfLEzNEP/HLi50BUNhGBIEAeVymd7ePjwlOHauxYNHT3J4os6RiSVmA8st772JYlmRxGCSVLJRm2GdeKiDZG0ihUAqUO2sx7TdpSdBSdASegSMlt6AgI6CCJF+KFaYQKay3VHbT0J8xyO09yrbCY9zDusclZzkiSNL/OHTkwyVJFpKfF9ho5g4lDibob1g5WOFBK3atu3ARpbmUkzYaNFcatGot3jb5lGqvTkSs9zuE5dlSsvuaJ1zDifMMga8WTnmYuzwPA8hJVpAzpMEscW41HVliJ7TgsGyRyUniE37u4xRohupll9hEDEzX2d+rsbCzAL1piPSFWxiuqTrOszv3miX8rSxTyCU1rJQwTbm+1IG7N4tl0Kr3sgsV2kgSEFiHbYNYt1SstaSz+fZsHaUQ2fmOHZ6jls29lDNa5ROgxhj040k1mHS6PQ8rbwQynz/uy8yMzmXRnXOoooVvN4q2lNtsLPnZY/dgK8USAmtBKwx1obNs6bVfMkEtW+lDNizx97+2x+uHV4wF7BtWGjG9JU8CnlNEFuiJIXkLHGxzpH3POZCyf2Pvc61oyW2byhw59uG2DqgqeYEUkSpqXSJygJhAlECoYEeP30lXYJMEoP2NFornDWpobcpFaJdCup4pPbXIgXQOHY0g4TZemx+9+1VNdyq/f29/+4PPzDxwjebAHpsbMwWPvYXa//N35y881/90qbzVN1YR2/R448fOcah8RofunGEWy7tY/1AGSc0QWLTBMSlOKCFo+RJzixEHDsX8NdHaty4YYZdN47QjAso7SE8D5nzkF6OxUilVQybRn4lb3VwTTHGIXDIdnyTWEFkIDbpBwIIAkMjSKgvxdSXYpqBIYoMjcjwod9ZxxoqS7te+GZz7yvO33V4n9Gjv/nfH/VU6R0Hz+bKKm7ipCeMa4Ngl1EmzrH/xCyHxhcYruS57Zo1vOfqXq5fX6FayNGMHcY6TDtm97XA15rEOr73ozme/OEkI5uuonf0Gpw1HTPqmII4H2M6RdD2d7GBKHFYAblEUNUJV1QcV/c6jk/V+eGJJkkYEyftQEwIpExfvifB09hIK3BibAuGa3cZbZL4Rs81yqfOLJk//Xagbr9qkEuHK+TzeYzQHW0VQDGnqRY0Cy3HQ4fr/O3ROlcP+txxWQ/vvmaQrRt6Kfiq8xvrHAKoFDQ2tkQGPCFScXdFgOeX1lKpKy2QEppxih2jJdhY8XjbqOTqkYCrBjz6fItvQz75fIv5uk+PD1qLjviWpSkOpEjrARniaqAhcP3NViy/9PQkD708xw3rStxxRS83buplqLcHX/sdOzfWoSXkcxILHJmJeWlyhq+9uMB73zZAX86hpcClaVvHD7u2vbIC+FZGqNoTeD40mob6QpP5mRq/cY3i5tFhNg2WGO0rUSkV0X4OvDwTk1NMTbwOUraroW0GpjkjmS5HZnUnozuuVghXKWiC2PGdH9X47vEa6ytneMelVT6yczNKCFwX2mbcLWhB0dO0EsfXD5zDS5roYA5jikg/TyMG4xzFNjhJkQJcZASJE4zI1BTiyBBHlten5jlzbpzFxQatZoskTvivv38zV6zroxvuMmJMYpA4cGl4K2Ta30lQxEJhrUO7mJGSxBcpzqxggChmzUnrnFZCUM4pwDK+GPK15yZ4+PAMxXKVcrkHa0KMs4SxpeDJdrzv0rpdQWNagrge40ydJFjiX//yDZyuJXzn0DgLLYtLBEVh2VCyXN4rODxX41wANoqxSJL5c8QzEyg/DaH9nI/IlXAorHPLAhohBD09ZRqLPsIvoisVjAkgXKJfNBgyc1xejnj/LVdyyxUjlBXUk5UMcPEPEN5Op/M6iUPyvmrbbwpkec+jFSeEocMvV0iiiF7fMdpX4vBkg9A4ip7E17JjvwiRJj6R4Z2X9/H7lw/z0vY1PD/pGB1Y4pp+xWDegkn47f0BzUCT12lBQ3safC811nY5C2c76pxFp1mF6oEHHuR//NmXqN38cWqLC9y2qcCvbb+Gfh0yWM5xxeWXse7ygWVEj42NqX379inA6pnJb723d2DHOwcqvb+nS6W7Xzu3hFJSFH2JFGkQo4RIkdg5Eifor5b50392JYcmmjx8ZI5/eHWR12sRWikKgJJpZCcENMKEWhCzvq/I9RsLrF27Dvw8E69P8trrU6AkaXO4HUpbizOmE8clbgWQrfAQjz32KC+9/DL5I/fSii033fdvuXvHPSw2AqTy6Onrw6GxxqZJELBv3z6zb98+A6DdE09YIcT35lsnJp87vPRPnzg86R47NMXB1+ZYaETkfUVeibZtpVJIrMVauHlDme2bepioRTx5YoFHji7y0skG9UZEIe+naa+UKCmoBwmNRIJfbOOHa7s3h2y/DCC8HLLQg/RyJFGLqkrw9YWD8L6+PqSUFCt9hAuL5HqHEX4BU29gbYhJIgQlwEnAHTp0aOcNN9zwP3t6er765JNPPqXvv/9+ydiY+Pb+qd51Q1Xufvt6PnDTOo5N1nnkB2f5+8OTvDq1iJQJFT+VbobejdBggGpBs+vGYT5w/RCHXx/hWy+U+N6R1zk+VSeK04xSSdldnOl0h2LhEeBhsHjOEM2cIjj2NMH4EdzMCR76xtfZ2F/sVKRWK+Baa7HG4EyCTeI3TGZ591kALC4u9gwMDHx0eHj4o2NjY3+lt2zZ4tizx5T/4A9MYhxBmCAEXDlS5tr1W/jo7Vey//gU3zqyyMHJmHPNhNGKbZe9FFoIjDEsBAlSCK5bX2XLmuu45x0b+YcfnaOoLIv1OrFdXkSJ45jFxRr94QQjrsHlukafmeW//MnvUZufRQKFnKa/IH+sLFRrje/7+L5/Xo0yq2984QtfYP/+/e6SSy6JtdZes9m8ZFk2KNvSFUIQJo5mFOFJwXuvW897rl3HydmAR344z/FzAQjB1PQUIOjv70e3S2HNKKHVivC14n03rKcVG4IwJkkSgiDonpjA14JPrD1JXzlPf38/rajKn+R9wkIRpTVKKWJz8aGPcrlMtVplYGAg9RptBnSn9o1Gg9nZWU6cOEEURSKXy2ljjLDWhhdsjERRmNb9pKTeSgDH+t4cn/yltdRbCUJKGo0G09PnmJycZP369Z3qkZKCyFrqrbhTF1jZGdqwYQPr169neno6bel6mnh2BoTAmiRVY6d5s5KE7/udVH5l97i7XHfu3Dl0m6nZNpY1R1e2xBYWFhBCUCgUyOfz+L5PbKHVTJACtAAhZKd42mq1ltUUlVKdeuBqhZWsqdKeGUKQ2nFWRM3n8xQKhYs2V7uJllKite6s7x6sWNGkTQnXWgohyhftCxhjqNfry2p8+VWKBt2NT+ccWmvK5TJJkhBFEXEcL6spZpvOSm7djOvv70cp1ekwXagg292tstbSaDSYmZnpVJ6VUh3B1ev1jpCMMcLzPNVqtSaiKHpKv1mNL9tAFEWEYcjg4GCnwfFmdUOtNblcDt/3WVxcXMYwoFMwXQlW3RJcOXuQ7Ulr3dlXLpdj69atfPCDH+Suu+6iWq3S39/fuXcQBJw+fdpeddVVcs2aNc89++yzv1uv1489/vjji/rNVOtC9UFrLaOjo/i+z8zMzHm2lzVTH3zwQQYGBti+fTujo6MATE9Pc/r0aU6dOsXmzZspl8vnldkzde4en8muIAiYm5tjcnKSe+65h/vuu49NmzYte369XufRRx/l5MmTnD17lunpaffpT3+awcHBM5/61Keea/cvhL7Q0FKxWFzWC1xtIiSfz7NhwwaGh4c7QxLd66SUjI+P8+ijj/L4449z4403ks/nGR8fp16vI6XkiiuuQErZkXYcx9Trday1FAoFjDHUajWmpqY4d+4cs7Oz1Go1Wq0WzWaTu+++m7Vr1y6z+SRJOHjwIA888ADlchmtNVprhoaGKBQKamxsTG3evNkTQqzuBYQQVKtVyuVypw8YRdF5vYGsCZo9oLtBmt3H9316enqIooiXXnqJoaEhlFKUSqWOGmcNVWMMg4ODXHPNNWzbto1t27bx4osvMjc3RxzHy1r0nudRKBQIw7CzL6UUURRx+PBhzp49S19fH57nYa3tYFEcx8V2GGxWmw8w7aBcWWuFEKLTC4zjmGazueqUx8rprSRJaLVay8bbMq3K5XLLRmq01hSLRXzfZ+3atTz88MPLgHbfvn0YYygUCqs2Z7JexEq80FqvnDtSQgh3/PjxnVu3bn26v7//wTAM/3pZb7C/v18ZY2g0Gu0qmJPWWpm5rd7e3vPG1bJBp5VMyO7ZbDY70yLdv8k8xGWXXUaxmA6X1mo1jDEdJjnnEFKClGlSlM71YdsMzJi8kiHlcplcLkeSJMtGdWq1mpiYmNCjo6O3rl279tYgCD6sd+3aZZ1z4plnnjk8Pj7+0WKx+C+01ndUKhUdBAFhGNqUsU6K7sA6vSHOuY46r6YNN9xwQ8dF+b7fUdl8Ps+6det47rnnGB8f5+TJkxw9epQdO3bwsY99rOMppLXkk4i8SzAOQi9HpbeXgYEBBgYGOsC6EnsAqtUqa9asYcuWLVx//fX2K1/5ijhy5IjYsGFDrJSScRynAzXtHwfAnwN//thjj90YRdE9Wuu7S6XSJUopGo0G1tqkzQiZxQlLS0s0m01836dQKFAoFJYNRt91113ceuutHDp0iJMnTzI8PMzg4CC33XYbIyMj3HfffUxNTVEqlQiC4LxRmqaX44e96xjvHeFoaYD/dvUg2/p7zguQur1VEARu48aN7t5777VDQ0P4vq+DIJCNRiOLb1SbBqNXOaVhhRAHgYO7d+++/6677npvoVD4Lc/z3lOtVgvtnl/aWoLOpHcWaNTr9Y5NZy1x3/fZvn07t912G+vWraNSqTA5OcmBAwfwPI9qtYrneURRtKyjY4Tgj7f8Ci/gI1RaF/B709q/cQ7xRszvpJQWcFJKefXVV8v2lLkEGB8f59SpU2fDMOzTWpeyCphzzq5sj5tsBP2JJ56QO3fuXNqzZ89DwEMPP/zwFa1W68O5XO6f5/P5zfl8nnq9TnusXWRakaF1qVTKULfTNR4YGGBwcLATwGTm0g1Wy0FW0PB8dAhF6widw8Y4K3FIaeUb4JYNemcheNBsNo+2Wq0D9Xr92fHx8ecfeOCBo2EYfsf3/ZuTJFGe5xEEQe+F3KBNi8Cu+7jLceA/bNu27T9/5jOfubNSqfxmkiTvq1QqVWstQRA455xpb0R0p6jZ8HSGzM45fN+nXC53wDILu5NkedFOGptisRTOIoT2UFIun1NutVoTrVbrlVar9UwYht8/ceLEK3feeedrK+n6yEc+MqiUkmEYzi0tLR2L4/ibbxYKu8xf7t69W+7YsUPu3Lkz3rlz58PAw1/84hfXj4yM/Lrv+7/hed72YrGoG40GbUZgrZVBEIj+/n4KhUI75U73XalUmJ+fR2vN4OAgmzZtYuvWrW7z5s3Ogm2vUyInBXkUGmQMQRC2Wio50YziF4JG45mlpaUXHnnkkaP33ntvbZWkTgFi37597tChQ+7IkSN7Go3GxMLCwkuPPfbY9D/2yIzYu3evHBsbWzaCvnfv3ltLpdJvSSl/fc2aNSOVSoVms8nnP/95l8/nxbve9S62bt3K8PAwZ86c4ZVXXuHo0aPcfvvtdtOmTXZwcFD09PSolR3p637Umj6yFB4uJNH3RdjY/6nm6YP//pfvOLWyl9w+OSIBd//997s9e/bYNzsBs2vXLvlTjX0758QTTzyh3v3udyeZPX/uc58b2Lx58z/p6+u7J5/P7/jsZz+rDhw4QKlU4uqrr6ZQKDA3N0eSJBQKBb70pS91T6LGxphX4zg+EAbBswu12vMf/853jjz1iU/Mr+zWui7pjo2N/VjHZcbGxlQ7uLIZA3+qY3Pthy47uyOEmAW+DHz56aefvm5ubu4vBwYGLjPGuKmpKTk0NNSJ9DzPc6dPn36+Wq0+Va/X958+ffrAjh07Xs3MrovTkieQ7MDtTqXrLnQA4mJXVgn+uZwbzGbxM63YsWOHFUL84I477hjP5XKXJkliPc+TSimSJHFtf51ce+21Y61W67VV3LHYt2+f2zU2ZmmDMsCen/G5QfkzP4gohNu5c2cihHDOOamUGlLtgrxzLnHOJYDTWgvP87z3v//9Jeec3rt3r9+lRUYIkezatSsdEPw5XvLneXMhhDPG/KcoivYLIbTv+zqXy2kppYzjeDoIgm83Go05IUQyNjYWt7XoF3Jm+Kc+OPmTXm9/+9tvHR0d/VBPT89Uq9V6Znp6+vBTTz01z//vV4a8q127d++WvAUHuN8SDRgbG1PT09Nix44dHD582HW7orfy+n8oCBL2LXWa0wAAAABJRU5ErkJggg==">
+<link id="fnt" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style id="css">
+:root{--bg:#0b0f14;--s1:#111821;--s2:#182230;--bd:#263344;--tx:#e8eef5;--mu:#8b9bb0;--ac:#34d399;--ac2:#22d3ee;--vi:#c4b5fd;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--ui:Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 90px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 var(--ui)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+body:has(dialog[open]){overflow:hidden}
+a{color:var(--ac2)}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ac);color:#04130d;padding:8px 12px;border-radius:4px;z-index:40}.skip:focus{left:8px}
+button,input,select{font:inherit;color:inherit}
+.mono{font-family:var(--mono)}.mu{color:var(--mu)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0b0f14ea;backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.bar,main,footer{max-width:1180px;margin:auto;padding-inline:20px}
+.bar{padding-block:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px;color:var(--tx);text-decoration:none}
+.brand img{width:32px;height:32px;display:block}
+nav{display:flex;gap:2px}
+nav a{padding:7px 12px;border-radius:6px;color:var(--mu);text-decoration:none;font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--tx);background:var(--s2)}
+.search{flex:1;min-width:220px;max-width:400px;margin-left:auto}
+input,select{width:100%;background:var(--s1);border:1px solid var(--bd);border-radius:6px;padding:9px 12px}
+input::placeholder{color:var(--mu)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ac);color:#04130d;border:1px solid var(--ac);border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{background:#6ee7b7}.btn.ghost{background:transparent;color:var(--tx);border-color:var(--bd)}.btn.ghost:hover{background:var(--s2)}.btn.big{padding:12px 22px;font-size:16px}
+.b{display:inline-block;font-size:12px;font-weight:500;padding:2px 8px;border-radius:4px;border:1px solid var(--bd);background:var(--s2);color:var(--mu);white-space:nowrap}
+.b.mono{color:var(--tx)}.b.modpack{color:var(--ac);border-color:#34d39966;background:#0b2a22}.b.mod{color:var(--ac2);border-color:#22d3ee66;background:#0a2630}.b.shader{color:var(--vi);border-color:#c4b5fd66;background:#1d1936}.b.ld{color:#e8eef5}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.art{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0d131a}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.gl{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;filter:drop-shadow(0 4px 10px #000a)}
+.art>.b{position:absolute;top:8px;left:8px;z-index:1}
+.hero{position:relative;margin-top:22px;border:1px solid var(--bd);border-radius:10px;overflow:hidden;min-height:360px;display:flex;align-items:flex-end}
+.hero .art{position:absolute;inset:0;aspect-ratio:auto}
+.hero .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0f14f2 28%,#0b0f1480 62%,transparent)}
+.hero .gl{place-items:center end;padding-right:9%;font-size:190px}
+.hc{position:relative;padding:32px;max-width:620px;display:grid;gap:14px}
+h1{margin:0;font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.02em}
+.pitch{margin:0;font-size:17px;color:#c8d3e0}
+.stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;font-size:13px}.stats div{display:flex;gap:7px}.stats dt{color:var(--mu)}.stats dd{margin:0;font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:34px 0 16px}
+.filters h2{margin:0 auto 0 0;font-size:22px}
+.chip{background:var(--s1);border:1px solid var(--bd);border-radius:6px;padding:7px 14px;cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:#0b2a22;border-color:var(--ac);color:var(--ac)}
+.filters select{width:auto;min-width:140px}
+#count{color:var(--mu);font-size:13px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{position:relative;background:var(--s1);border:1px solid var(--bd);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#34d39988;transform:translateY(-2px)}
+.cb{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{margin:0;font-size:17px}
+.ttl{all:unset;cursor:pointer;font-weight:700}.ttl::after{content:"";position:absolute;inset:0}.ttl:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+.cb p{margin:0;color:#b5c2d2;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;gap:16px;font-size:13px;color:var(--mu);margin-top:auto}.meta span:first-child{color:var(--ac)}
+.act{position:relative;z-index:1}.act .btn{flex:1;padding:7px 10px}
+.empty{padding:40px;text-align:center;border:1px dashed var(--bd);border-radius:10px;color:var(--mu)}
+section.guide{margin:56px 0}.guide h2{font-size:24px;margin:0 0 6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:18px}
+.col{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:16px}.col h3{margin:0 0 10px}
+.seg{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.seg button{background:var(--s2);border:1px solid var(--bd);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px}.seg button[aria-pressed=true]{border-color:var(--ac2);color:var(--ac2)}
+ol{padding-left:20px;margin:0;display:grid;gap:8px}li::marker{color:var(--ac);font-family:var(--mono)}
+code{font-family:var(--mono);font-size:.9em;background:var(--s2);padding:1px 5px;border-radius:4px}
+footer{padding-block:28px 40px;color:var(--mu);font-size:13px;border-top:1px solid var(--bd)}
+dialog{width:min(820px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--bd);border-radius:10px;background:var(--s1);color:var(--tx);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+.mh{display:flex;gap:14px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--bd)}
+.mh .art{width:112px;flex:none;border-radius:6px}.mh .gl{font-size:28px}
+.mh h2{margin:0 0 6px;font-size:20px}.mh>div{flex:1;min-width:0}
+.x{background:var(--s2);border:1px solid var(--bd);border-radius:6px;width:36px;height:36px;cursor:pointer;font-size:18px}
+.tabs{display:flex;gap:2px;padding:8px 14px 0;border-bottom:1px solid var(--bd);overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 12px;cursor:pointer;color:var(--mu);font-weight:500;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ac);border-color:var(--ac)}
+.mb{overflow:auto;padding:18px 20px;display:grid;gap:16px;align-content:start}
+.mb h4{margin:0 0 6px;font-size:15px}.mb p,.mb ul{margin:0}.mb ul{padding-left:18px;display:grid;gap:4px}
+.dep{list-style:none;padding:0!important}.dep li{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 10px;background:var(--s2);border-radius:6px}.dep span{color:var(--mu);font-size:13px}
+.file{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px;background:var(--s2);border:1px solid var(--bd);border-radius:8px}
+.hash{display:flex;gap:8px;align-items:center}.hash code{flex:1;overflow-x:auto;padding:8px 10px;white-space:nowrap}
+.log{border-left:2px solid var(--bd);padding-left:14px}.log h4 span{margin-left:8px}
+.ml{columns:2;list-style:none;padding:0!important}
+@media(max-width:720px){nav{order:3;width:100%;overflow-x:auto}.search{max-width:none;flex-basis:100%;order:2;margin-left:0}.hero .gl{display:none}.hero .art::after{background:linear-gradient(0deg,#0b0f14f2 40%,#0b0f1466)}.hc{padding:22px}.cols{grid-template-columns:1fr}.filters h2{flex-basis:100%}.mh .art{display:none}.ml{columns:1}}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[hidden]{display:none!important}
+textarea{width:100%;background:var(--s1);border:1px solid var(--bd);border-radius:6px;padding:9px 12px;font:inherit;color:inherit;resize:vertical}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fg label{display:grid;gap:4px;font-size:13px;color:var(--mu)}.fg .w{grid-column:1/-1}
+#a-st{min-height:1.5em;font-size:13px;margin:0}
+@media(max-width:720px){.fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalog">Skip to catalog</a>
+<header><div class="bar">
+<a class="brand" href="#top"><img src="data:image/png;base64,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" alt="" width="32" height="32"><span id="hubName">LX HUB</span></a>
+<nav aria-label="Primary"><a href="#catalog" data-cat="modpack">Modpacks</a><a href="#catalog" data-cat="shader">Shaders</a><a href="#guide">Installation Guide</a></nav>
+<div class="search"><input id="q" type="search" placeholder="Search title, tag or version. Press / to focus" aria-label="Search the catalog" autocomplete="off"></div>
+<div class="row" id="admBtns" hidden><button class="btn" data-up="modpack">Upload modpack</button><button class="btn ghost" data-up="shader">Upload shader</button></div>
+</div></header>
+<main id="top">
+<section class="hero" id="hero" aria-label="Featured modpack"></section>
+<section id="catalog" aria-label="Catalog">
+<div class="filters" role="group" aria-label="Filters">
+<h2>Browse the catalog</h2>
+<div class="row" id="chips"></div>
+<select id="fv" aria-label="Minecraft version"></select>
+<select id="fl" aria-label="Modloader"></select>
+</div>
+<p id="count" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+</section>
+<section class="guide" id="guide"><h2>Installation guide</h2><p class="mu" style="margin:0">Pick the file type you downloaded. Always match the Minecraft version and modloader shown on the card.</p><div class="cols" id="cols"></div></section>
+</main>
+<footer>This is a fan project. It is not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</footer>
+<dialog id="dlg" aria-labelledby="mt"></dialog>
+<dialog id="adm" aria-labelledby="at">
+<div class="mh"><div><h2 id="at">Upload an update</h2><p class="mu" style="margin:0;font-size:13px">Only you can see this. Upload the file to MediaFire first, then paste its link here.</p></div><button class="x" data-aclose aria-label="Close">✕</button></div>
+<div class="mb"><div class="fg">
+<label>Entry<select id="a-it"></select></label>
+<label>Type<select id="a-ty"><option value="modpack">Modpack</option><option value="shader">Shader</option></select></label>
+<label class="w">Title<input id="a-ti"></label>
+<label>Minecraft version<input id="a-mc" list="a-mcl"></label><datalist id="a-mcl"></datalist>
+<label>Loaders (comma separated)<input id="a-ld" placeholder="NeoForge, Fabric"></label>
+<label>New version<input id="a-v" placeholder="1.5.0"></label>
+<label id="a-mnl">Mod count<input id="a-mn" type="number" min="0"></label>
+<label class="w">MediaFire link<input id="a-u" type="url" placeholder="https://www.mediafire.com/file/..."></label>
+<label class="w">Cover image (PNG or JPG, optional)<input id="a-img" type="file" accept="image/png,image/jpeg"><img id="a-pv" alt="Cover preview" hidden style="width:200px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid var(--bd)"></label>
+<label>Size (optional)<input id="a-sz" placeholder="186 MB"></label>
+<label class="w">Short description<input id="a-d"></label>
+<label class="w">What changed (one line per change)<textarea id="a-lg" rows="4"></textarea></label>
+</div>
+<p id="a-st" role="status" class="mu"></p>
+<div class="row"><button class="btn" id="a-save">Save and publish</button><button class="btn ghost" data-aclose>Cancel</button></div></div>
+</dialog>
+
+<script id="app">
+const BODY0=(()=>{const b=document.body.cloneNode(true);b.querySelector("#app")?.remove();return b.innerHTML})();
+/* ====== CATALOG DATA: edit this block only ======
+ Required: id, type ('modpack'|'shader'), title, desc, mc, loaders[], version, size
+ Optional: tags[], modCount, featured, notes[], deps[{n,note,req:false}], log[{v,d,c[]}], modlist[],
+           file, url, mirror, sha256, md5, c (two art colours), g (emoji glyph)
+ If file/url are omitted they default to "<id>-<version>.<mrpack|jar|zip>" and "files/<file>".
+ For MediaFire, paste the share link into url (https://www.mediafire.com/file/<id>/<name>/file). It opens in a new tab.
+ Remote images are not used: cover art is generated from c and g. */
+const HUB={name:'LX HUB'};
+const LOADERS=['Fabric','NeoForge','Forge','Quilt','Iris','OptiFine'];
+const Z='e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'; // sample value: replace with real SHA-256
+const CATALOG=[
+];
+/* ====== END DATA ====== */
+
+const EXT={modpack:'mrpack',mod:'jar',shader:'zip'},LBL={modpack:'Modpack',mod:'Mod',shader:'Shader'};
+const GUIDE={modpack:{prism:['Download the modpack file (<code>.mrpack</code> or <code>.zip</code>).','In Prism Launcher choose Add Instance, then Import.','Select the downloaded file and click OK. Mods download automatically.','Set RAM under Settings, Java, then press Launch.'],modrinth:['Install and open the Modrinth App.','Click the plus button, then Create instance, then From File.','Choose the <code>.mrpack</code>. The app fetches every mod for you.','Press Play to finish first-run setup.'],curseforge:['If a CurseForge-format <code>.zip</code> build is offered, open the CurseForge app and choose Minecraft.','Click Create Custom Profile, then Import, and pick the <code>.zip</code>.','The CurseForge app cannot import <code>.mrpack</code> files. Use Prism Launcher or the Modrinth App for those.','Raise RAM in profile settings, then press Play.']},
+mod:['Install the matching modloader (Fabric, NeoForge, Forge or Quilt) for the exact Minecraft version.','Download the <code>.jar</code> and every required dependency, such as Fabric API.','Open your instance folder. In Prism, right-click the instance, then Folder, then Minecraft Folder.','Drop the <code>.jar</code> files into <code>mods/</code>, then launch with the loader profile.'],
+shader:['Install a shader loader: Iris (with Sodium) or OptiFine.','Download the shader <code>.zip</code>. Do not unzip it.','In game, open Video Settings, Shader Packs, then Open Shader Pack Folder.','Drop the <code>.zip</code> into <code>shaderpacks/</code>, select it in the list and click Apply.']};
+const ITEMS=CATALOG.map(i=>{const file=i.file||`${i.id}-${i.version}.${EXT[i.type]}`;return{sha256:Z,deps:[],notes:[],log:[],tags:[],url:'files/'+file,...i,file}});
+const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),L=(a,f)=>a.map(f).join('');
+const S={q:'',cat:'all',mc:'',ld:''};let cur,tab,lau='prism';
+const badge=(t,c='')=>`<span class="b ${c}">${e(t)}</span>`;
+function art(it){if(it.image)return`<img src="${e(it.image)}" alt="" loading="lazy">`;let s=[...it.id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),r=()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296,o='';
+const [c0,c1]=it.c||['#34d399','#064e3b'];
+for(let y=0;y<9;y++)for(let x=0;x<16;x++){const t=x/16*.6+y/9*.4+(r()-.5)*.35;o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${t<.5?c0:c1}" opacity="${(.55+r()*.45).toFixed(2)}"/>`}
+return`<svg viewBox="0 0 16 9" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true">${o}</svg><span class="gl" aria-hidden="true">${it.g||'⛏️'}</span>`}
+const badges=it=>badge(it.mc,'mono')+badge(it.loaders.join(' / '),'ld');
+
+function hero(){const it=ITEMS.find(i=>i.featured)||ITEMS.find(i=>i.type==='modpack');if(!it){$('#hero').innerHTML=`<div class="hc"><h1>${e(HUB.name)}</h1><p class="pitch">Modpacks and shaders are on their way. Check back soon.</p></div>`;return}
+$('#hero').innerHTML=`<div class="art">${art(it)}</div><div class="hc"><div class="row">${badge('Featured','modpack')}${badges(it)}</div><h1>${e(it.title)}</h1><p class="pitch">${e(it.desc)}</p>
+<dl class="stats mono"><div><dt>Minecraft</dt><dd>${e(it.mc)}</dd></div><div><dt>Loader</dt><dd>${e(it.loaders.join(' / '))}</dd></div>${it.modCount?`<div><dt>Mods</dt><dd>${it.modCount}</dd></div>`:''}<div><dt>Version</dt><dd>v${e(it.version)}</dd></div>${it.size?`<div><dt>Size</dt><dd>${e(it.size)}</dd></div>`:''}</dl>
+<div class="row"><a class="btn big" href="${e(it.url)}" target="_blank" rel="noopener">MediaFire link</a><button class="btn ghost big" data-open="${it.id}" data-tab="log">View changelog and modlist</button></div></div>`}
+
+function card(it){return`<article class="card"><div class="art">${art(it)}${badge(LBL[it.type],it.type)}</div><div class="cb"><h3><button class="ttl" data-open="${it.id}">${e(it.title)}</button></h3><div class="row">${badges(it)}</div><p>${e(it.desc)}</p><div class="meta mono"><span>v${e(it.version)}</span>${it.size?`<span>${e(it.size)}</span>`:''}</div><div class="row act"><a class="btn" href="${e(it.url)}" target="_blank" rel="noopener" aria-label="MediaFire link for ${e(it.title)}">MediaFire link</a><button class="btn ghost" data-open="${it.id}" aria-label="Details for ${e(it.title)}">Details</button></div></div></article>`}
+
+function render(){const q=S.q.toLowerCase().split(/\s+/).filter(Boolean);
+const list=ITEMS.filter(i=>(S.cat==='all'||i.type===S.cat)&&(!S.mc||i.mc===S.mc)&&(!S.ld||i.loaders.includes(S.ld))&&q.every(t=>[i.title,i.mc,i.type,...i.tags,...i.loaders].join(' ').toLowerCase().includes(t)));
+$('#count').textContent=`${list.length} of ${ITEMS.length} items`;
+$('#grid').innerHTML=list.length?L(list,card):`<div class="empty" style="grid-column:1/-1">${ITEMS.length?'Nothing matches these filters. <button class="btn ghost" data-reset>Clear filters</button>':'No releases yet. Check back soon.'}</div>`;
+$('#chips').innerHTML=L([['all','All'],['modpack','Modpacks'],['shader','Shaders']],([v,t])=>`<button class="chip" data-chip="${v}" aria-pressed="${S.cat===v}">${t}</button>`)}
+
+function steps(t){if(t!=='modpack')return`<ol>${L(GUIDE[t],s=>`<li>${s}</li>`)}</ol>`;
+return`<div class="seg" role="group" aria-label="Launcher">${L([['prism','Prism Launcher'],['modrinth','Modrinth App'],['curseforge','CurseForge']],([v,t])=>`<button data-lau="${v}" aria-pressed="${lau===v}">${t}</button>`)}</div><ol>${L(GUIDE.modpack[lau],s=>`<li>${s}</li>`)}</ol>`}
+const guide=()=>$('#cols').innerHTML=L([['modpack','Install a modpack'],['shader','Add a shader']],([t,h])=>`<div class="col"><h3>${h}</h3>${steps(t)}</div>`);
+const deps=d=>d.length?`<ul class="dep">${L(d,x=>`<li><b>${e(x.n)}</b>${badge(x.req===false?'Optional':'Required')}<span>${e(x.note)}</span></li>`)}</ul>`:'<p class="mu">No dependencies.</p>';
+
+const PANELS={
+about:i=>`<p>${e(i.desc)}</p>${i.notes.length?`<div><h4>${i.type==='shader'?'GPU and loader notes':i.type==='modpack'?'Performance notes':'Notes'}</h4><ul>${L(i.notes,n=>`<li>${e(n)}</li>`)}</ul></div>`:''}<div><h4>Dependencies</h4>${deps(i.deps)}</div>${i.tags.length?`<div class="row">${L(i.tags,t=>badge('#'+t))}</div>`:''}`,
+get:i=>`<div class="file"><div class="mono mu" style="font-size:13px">v${e(i.version)}${i.size?', '+e(i.size):''}</div><a class="btn" href="${e(i.url)}" target="_blank" rel="noopener">MediaFire link</a></div><div><h4>Dependencies</h4>${deps(i.deps)}</div>`,
+log:i=>i.log.length?L(i.log,(l,n)=>`<div class="log"><h4 class="mono">v${e(l.v)}${n?'':badge('Latest','modpack')}<span class="mu" style="font-weight:400">${e(l.d)}</span></h4><ul>${L(l.c,c=>`<li>${e(c)}</li>`)}</ul></div>`):'<p class="mu">No changelog yet.</p>',
+install:i=>steps(i.type),
+mods:i=>`<p class="mu">${i.modCount?`${i.modCount} mods in total. Highlights:`:'Highlights:'}</p><ul class="ml">${L(i.modlist,m=>`<li>${e(m)}</li>`)}</ul>`};
+function modal(){const i=cur,T=[['about','Overview'],['get','MediaFire'],['log','Changelog'],['install','Install'],...(i.modlist?[['mods','Modlist']]:[])];
+$('#dlg').innerHTML=`<div class="mh"><div class="art">${art(i)}</div><div><h2 id="mt">${e(i.title)}</h2><div class="row">${badge(LBL[i.type],i.type)}${badges(i)}${badge('v'+i.version,'mono')}</div></div><button class="x" data-close aria-label="Close">✕</button></div>
+<div class="tabs" role="tablist">${L(T,([v,t])=>`<button role="tab" id="t-${v}" aria-selected="${tab===v}" tabindex="${tab===v?0:-1}" data-tab="${v}">${t}</button>`)}</div><div class="mb" role="tabpanel" aria-labelledby="t-${tab}">${PANELS[tab](i)}</div>`}
+function open(id,t){cur=ITEMS.find(i=>i.id===id);tab=t;modal();if(!$('#dlg').open)$('#dlg').showModal()}
+
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-open],[data-dl],[data-chip],[data-cat],[data-tab],[data-lau],[data-copy],[data-close],[data-reset]');if(!t)return;const d=t.dataset;
+if(d.dl)open(d.dl,'get');else if(d.open)open(d.open,d.tab||'about');
+else if(d.close!==undefined)$('#dlg').close();
+else if(d.tab&&cur){tab=d.tab;modal();$('#t-'+tab).focus()}
+else if(d.chip||d.cat){S.cat=d.chip||d.cat;render()}
+else if(d.lau){lau=d.lau;guide();if($('#dlg').open&&tab==='install'){modal();$(`[data-lau="${lau}"]`).focus()}}
+else if(d.copy!==undefined){navigator.clipboard?.writeText(d.copy).then(()=>{t.textContent='Copied';setTimeout(()=>t.textContent='Copy',1500)}).catch(()=>{t.textContent='Copy failed'})}
+else if(d.reset!==undefined){Object.assign(S,{q:'',cat:'all',mc:'',ld:''});$('#q').value=$('#fv').value=$('#fl').value='';render()}});
+$('#dlg').addEventListener('click',ev=>{if(ev.target===$('#dlg'))$('#dlg').close()});
+$('#dlg').addEventListener('keydown',ev=>{if(!ev.target.matches('[role=tab]')||!/Arrow(Left|Right)/.test(ev.key))return;const b=[...document.querySelectorAll('[role=tab]')],n=b[(b.indexOf(ev.target)+(ev.key==='ArrowRight'?1:b.length-1))%b.length];n.click()});
+$('#q').addEventListener('input',ev=>{S.q=ev.target.value;render()});
+$('#fv').addEventListener('change',ev=>{S.mc=ev.target.value;render()});$('#fl').addEventListener('change',ev=>{S.ld=ev.target.value;render()});
+document.addEventListener('keydown',ev=>{if(ev.key==='/'&&!ev.target.matches('input,select,textarea')&&!$('#dlg').open){ev.preventDefault();$('#q').focus()}});
+
+document.title=`${HUB.name}: Minecraft Modpacks and Shaders`;$('#hubName').textContent=HUB.name;
+const vers=[...new Set(ITEMS.map(i=>i.mc))].sort().reverse();
+$('#fv').innerHTML='<option value="">All versions</option>'+L(vers,v=>`<option>${e(v)}</option>`);
+$('#fl').innerHTML='<option value="">All loaders</option>'+L(LOADERS,v=>`<option>${v}</option>`);
+/* ===== Owner-only publishing: the page saves its own new version ===== */
+const A=id=>document.getElementById(id);let UT='modpack',IMG='';
+const HEAD=()=>`<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${e(document.title)}</title>
+<link id="ico" rel="icon" type="image/png" href="${A('ico').href}">
+<link id="fnt" rel="stylesheet" href="${A('fnt').href}">
+<style id="css">${A('css').textContent}</style>`;
+function ghSetup(){const m=location.hostname.match(/^(.+)\.github\.io$/),seg=location.pathname.split('/').filter(Boolean),last=seg.at(-1)||'';
+const repo=prompt('GitHub repository (owner/name)',m?`${m[1]}/${seg[0]&&!/\.html$/.test(seg[0])?seg[0]:m[1]+'.github.io'}`:'');
+const file=repo&&prompt('File to update in that repository',/\.html$/.test(last)?last:'index.html');
+const token=file&&prompt('Paste a fine-grained GitHub token with Contents read and write access to that repository. It stays in this browser.');
+if(!token)return null;const c={repo:repo.trim(),file:file.trim(),token:token.trim()};try{localStorage.lxhub_gh=JSON.stringify(c)}catch{}return c}
+async function ghPublish(html){let c=null;try{c=JSON.parse(localStorage.lxhub_gh||'null')}catch{}c=c||ghSetup();if(!c)throw{code:'cancelled'};
+const u=`https://api.github.com/repos/${c.repo}/contents/${c.file}`,H={Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'},bad=r=>{if([401,403,404].includes(r.status)){try{localStorage.removeItem('lxhub_gh')}catch{}return{code:'github_auth'}}return{code:'github_'+r.status}};
+const g=await fetch(u,{headers:H});if(!g.ok)throw bad(g);
+const sha=(await g.json()).sha,bytes=new TextEncoder().encode(html);let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
+const r=await fetch(u,{method:'PUT',headers:H,body:JSON.stringify({message:'Update catalog from LX HUB',content:btoa(bin),sha})});if(!r.ok)throw bad(r)}
+async function save(){const art=await window.claude?.use('artifact');const src=A('app').textContent.replace(/const CATALOG=\[[\s\S]*?\n\];\n/,()=>'const CATALOG='+JSON.stringify(CATALOG,null,1).replace(/</g,'\\u003c')+';\n');
+const html='<!doctype html>\n<html lang="en"><head>'+HEAD()+'</head><body>'+BODY0+'<script id="app">'+src+'<\/script></body></html>';
+if(art)await art.publish(html);else await ghPublish(html)}
+function fillAdm(){const it=ITEMS.find(i=>i.id===A('a-it').value)||{loaders:[]},v=(k,x)=>A(k).value=x??'';
+v('a-ty',it.type||UT);v('a-ti',it.title);v('a-mc',it.mc);v('a-ld',it.loaders.join(', '));v('a-mn',it.modCount);v('a-d',it.desc);
+['a-v','a-u','a-sz','a-lg','a-img'].forEach(k=>v(k,''));IMG='';A('a-pv').hidden=true;
+A('a-st').textContent=it.id?`Currently v${it.version}. Enter the new version and the new MediaFire link.`:''}
+A('a-img').onchange=async ev=>{const f=ev.target.files[0];IMG='';A('a-pv').hidden=true;if(!f)return;
+try{const bm=await createImageBitmap(f),W=640,H=360,c=document.createElement('canvas');c.width=W;c.height=H;
+const k=Math.max(W/bm.width,H/bm.height),w=bm.width*k,h=bm.height*k;c.getContext('2d').drawImage(bm,(W-w)/2,(H-h)/2,w,h);
+IMG=c.toDataURL('image/webp',.85);A('a-pv').src=IMG;A('a-pv').hidden=false;A('a-st').textContent='Cover image ready. It is cropped to 16:9.'}
+catch{A('a-st').textContent='Could not read that image. Try another PNG or JPG.'}};
+A('a-save').onclick=async()=>{const g=k=>A(k).value.trim(),st=m=>A('a-st').textContent=m,sel=g('a-it'),ty=g('a-ty');
+const ld=g('a-ld').split(',').map(s=>s.trim()).filter(Boolean),log=g('a-lg').split('\n').map(s=>s.trim()).filter(Boolean);
+if(!g('a-ti')||!g('a-mc')||!ld.length||!g('a-v'))return st('Fill in the title, Minecraft version, loaders and version.');
+if(!/^https:\/\//.test(g('a-u')))return st('Paste the MediaFire link. It must start with https://');
+const id=sel||g('a-ti').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');let raw=CATALOG.find(i=>i.id===sel);
+if(!raw){if(!id||CATALOG.some(i=>i.id===id))return st('Choose a different title. That one is empty or already used.');
+raw={id,tags:[],c:ty==='shader'?['#c4b5fd','#4c1d95']:['#34d399','#064e3b'],g:ty==='shader'?'✨':'🧱'};CATALOG.unshift(raw)}
+Object.assign(raw,{type:ty,title:g('a-ti'),desc:g('a-d')||raw.desc||'New release.',mc:g('a-mc'),loaders:ld,version:g('a-v'),size:g('a-sz'),url:g('a-u')});
+if(ty==='modpack'&&g('a-mn'))raw.modCount=+g('a-mn');if(IMG)raw.image=IMG;
+raw.log=[{v:g('a-v'),d:new Date().toISOString().slice(0,10),c:log.length?log:['New version uploaded']},...(raw.log||[])];
+st('Publishing…');A('a-save').disabled=true;
+try{await save();if(!window.claude){A('a-save').disabled=false;st('Saved to GitHub. The live site updates in about a minute, then refresh the page.')}}catch(x){A('a-save').disabled=false;st(x.code==='not_writer'||x.code==='not_granted'?'Only the owner can publish changes.':x.code==='cancelled'?'Cancelled.':x.code==='github_auth'?'GitHub rejected the token, repository or file name. Press Save again to re-enter them.':x.code==='conflict'?'The page was updated elsewhere. It will reload, then try again.':`Could not publish (${x.code||'error'}). Try again.`)}};
+async function initAdmin(){try{const C=window.claude;if(C){const u=await C.use('user');if(!u||!(await u.isOwner())||!(await C.use('artifact')))return}else if(!localStorage.lxhub_gh&&location.hash!=='#admin')return;
+A('admBtns').hidden=false;
+document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{UT=b.dataset.up;const sh=UT==='shader';A('at').textContent=sh?'Upload a shader':'Upload a modpack';A('a-ty').disabled=true;A('a-mnl').hidden=sh;A('a-ld').placeholder=sh?'Iris, OptiFine':'NeoForge, Fabric';A('a-it').innerHTML=`<option value="">New ${UT}</option>`+L(ITEMS.filter(i=>i.type===UT),i=>`<option value="${i.id}">${e(i.title)} (v${e(i.version)})</option>`);A('a-mcl').innerHTML=L(vers,v=>`<option value="${e(v)}">`);fillAdm();A('adm').showModal()});
+A('a-it').onchange=fillAdm}catch{}}
+document.querySelectorAll('[data-aclose]').forEach(b=>b.onclick=()=>A('adm').close());
+A('adm').addEventListener('click',ev=>{if(ev.target===A('adm'))A('adm').close()});
+hero();render();guide();initAdmin();
+</script>
+</body>
+</html>
