@@ -87,7 +87,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 .hash{display:flex;gap:8px;align-items:center}.hash code{flex:1;overflow-x:auto;padding:8px 10px;white-space:nowrap}
 .log{border-left:2px solid var(--bd);padding-left:14px}.log h4 span{margin-left:8px}
 .ml{columns:2;list-style:none;padding:0!important}
-@media(max-width:720px){nav{order:3;width:100%;overflow-x:auto}.search{max-width:none;flex-basis:100%;order:2;margin-left:0}.hero .gl{display:none}.hero .art::after{background:linear-gradient(0deg,#0b0f14f2 40%,#0b0f1466)}.hc{padding:22px}.cols{grid-template-columns:1fr}.filters h2{flex-basis:100%}.mh .art{display:none}.ml{columns:1}}
+@media(max-width:720px){#discord{margin-left:auto}nav{order:3;width:100%;overflow-x:auto}.search{max-width:none;flex-basis:100%;order:2;margin-left:0}.hero .gl{display:none}.hero .art::after{background:linear-gradient(0deg,#0b0f14f2 40%,#0b0f1466)}.hc{padding:22px}.cols{grid-template-columns:1fr}.filters h2{flex-basis:100%}.mh .art{display:none}.ml{columns:1}}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 [hidden]{display:none!important}
 textarea{width:100%;background:var(--s1);border:1px solid var(--bd);border-radius:6px;padding:9px 12px;font:inherit;color:inherit;resize:vertical}
@@ -104,6 +104,7 @@ textarea{width:100%;background:var(--s1);border:1px solid var(--bd);border-radiu
 <nav aria-label="Primary"><a href="#catalog" data-cat="modpack">Modpacks</a><a href="#catalog" data-cat="shader">Shaders</a><a href="#guide">Installation Guide</a></nav>
 <div class="search"><input id="q" type="search" placeholder="Search title, tag or version. Press / to focus" aria-label="Search the catalog" autocomplete="off"></div>
 <div class="row" id="admBtns" hidden><button class="btn" data-up="modpack">Upload modpack</button><button class="btn ghost" data-up="shader">Upload shader</button></div>
+<a class="btn ghost" id="discord" href="https://discord.gg/RYsC2aY6WY" target="_blank" rel="noopener">Join our Discord</a>
 </div></header>
 <main id="top">
 <section class="hero" id="hero" aria-label="Featured modpack"></section>
