@@ -221,12 +221,14 @@ const CATALOG=[
 /* ====== END DATA ====== */
 
 const EXT={modpack:'mrpack',mod:'jar',shader:'zip'},LBL={modpack:'Modpack',mod:'Mod',shader:'Shader'};
-const GUIDE={modpack:{prism:['Download the modpack file (<code>.mrpack</code> or <code>.zip</code>).','In Prism Launcher choose Add Instance, then Import.','Select the downloaded file and click OK. Mods download automatically.','Set RAM under Settings, Java, then press Launch.'],modrinth:['Install and open the Modrinth App.','Click the plus button, then Create instance, then From File.','Choose the <code>.mrpack</code>. The app fetches every mod for you.','Press Play to finish first-run setup.'],curseforge:['If a CurseForge-format <code>.zip</code> build is offered, open the CurseForge app and choose Minecraft.','Click Create Custom Profile, then Import, and pick the <code>.zip</code>.','The CurseForge app cannot import <code>.mrpack</code> files. Use Prism Launcher or the Modrinth App for those.','Raise RAM in profile settings, then press Play.']},
+const LAUNCHERS=[['droidbridge','DroidBridge'],['zalith','Zalith Launcher 2'],['mojo','Mojo Launcher'],['hyper','Hyper Launcher'],['cubiq','Cubiq Launcher'],['battly','Battly Launcher']];
+const mpSteps=n=>[`Install ${n} on your Android device and open it.`,'Download the modpack file (<code>.mrpack</code>) from the MediaFire link and save it on your phone.',`In ${n}, open the profile or version manager and choose the option to import a modpack, then pick the <code>.mrpack</code> file. Menu names differ a little between launchers.`,'Wait for the mods to install. Set the memory in the launcher settings to what the modpack recommends, without using all of your phone’s RAM, then press Play.'];
+const GUIDE={modpack:[],
 mod:['Install the matching modloader (Fabric, NeoForge, Forge or Quilt) for the exact Minecraft version.','Download the <code>.jar</code> and every required dependency, such as Fabric API.','Open your instance folder. In Prism, right-click the instance, then Folder, then Minecraft Folder.','Drop the <code>.jar</code> files into <code>mods/</code>, then launch with the loader profile.'],
 shader:['Install a shader loader: Iris (with Sodium) or OptiFine.','Download the shader <code>.zip</code>. Do not unzip it.','In game, open Video Settings, Shader Packs, then Open Shader Pack Folder.','Drop the <code>.zip</code> into <code>shaderpacks/</code>, select it in the list and click Apply.']};
 const ITEMS=CATALOG.map(i=>{const file=i.file||`${i.id}-${i.version}.${EXT[i.type]}`;return{sha256:Z,deps:[],notes:[],log:[],tags:[],url:'files/'+file,...i,file}});
 const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),L=(a,f)=>a.map(f).join('');
-const S={q:'',cat:'all',mc:'',ld:''};let cur,tab,lau='prism';
+const S={q:'',cat:'all',mc:'',ld:''};let cur,tab,lau='droidbridge';
 const badge=(t,c='')=>`<span class="b ${c}">${e(t)}</span>`;
 function art(it){if(it.image)return`<img src="${e(it.image)}" alt="" loading="lazy">`;let s=[...it.id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),r=()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296,o='';
 const [c0,c1]=it.c||['#34d399','#064e3b'];
@@ -248,7 +250,7 @@ $('#grid').innerHTML=list.length?L(list,card):`<div class="empty" style="grid-co
 $('#chips').innerHTML=L([['all','All'],['modpack','Modpacks'],['shader','Shaders']],([v,t])=>`<button class="chip" data-chip="${v}" aria-pressed="${S.cat===v}">${t}</button>`)}
 
 function steps(t){if(t!=='modpack')return`<ol>${L(GUIDE[t],s=>`<li>${s}</li>`)}</ol>`;
-return`<div class="seg" role="group" aria-label="Launcher">${L([['prism','Prism Launcher'],['modrinth','Modrinth App'],['curseforge','CurseForge']],([v,t])=>`<button data-lau="${v}" aria-pressed="${lau===v}">${t}</button>`)}</div><ol>${L(GUIDE.modpack[lau],s=>`<li>${s}</li>`)}</ol>`}
+return`<div class="seg" role="group" aria-label="Launcher">${L(LAUNCHERS,([v,t])=>`<button data-lau="${v}" aria-pressed="${lau===v}">${t}</button>`)}</div><ol>${L(mpSteps(LAUNCHERS.find(x=>x[0]===lau)[1]),s=>`<li>${s}</li>`)}</ol>`}
 const guide=()=>$('#cols').innerHTML=L([['modpack','Install a modpack'],['shader','Add a shader']],([t,h])=>`<div class="col"><h3>${h}</h3>${steps(t)}</div>`);
 const deps=d=>d.length?`<ul class="dep">${L(d,x=>`<li><b>${e(x.n)}</b>${badge(x.req===false?'Optional':'Required')}<span>${e(x.note)}</span></li>`)}</ul>`:'<p class="mu">No dependencies.</p>';
 
